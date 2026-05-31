@@ -11,7 +11,7 @@ CORS(app)
 # Path to log contact form submissions locally
 CONTACTS_LOG_PATH = os.path.join(os.path.dirname(__file__), 'contacts.json')
 
-@app.route('/api/contact', methods=['POST'])
+@app.route('/contact', methods=['POST'])
 def submit_contact():
     """
     Receives contact requests, validates input, logs to contacts.json,
@@ -61,7 +61,7 @@ def submit_contact():
         return jsonify({'error': f"Internal server error: {str(e)}"}), 500
 
 
-@app.route('/api/analyze-posture', methods=['POST'])
+@app.route('/analyze-posture', methods=['POST'])
 def analyze_posture():
     """
     Mock MoveNet Pose Estimation analyser endpoint.
@@ -119,7 +119,7 @@ def analyze_posture():
         return jsonify({'error': f"API Error: {str(e)}"}), 500
 
 
-@app.route('/api/detect-fall', methods=['POST'])
+@app.route('/detect-fall', methods=['POST'])
 def detect_fall():
     """
     Elder Fall Detection simulator.

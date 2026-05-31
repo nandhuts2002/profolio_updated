@@ -6,10 +6,11 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api': {
+      '/_/backend': {
         target: 'http://127.0.0.1:5000',
         changeOrigin: true,
         secure: false,
+        rewrite: (path) => path.replace(/^\/_\/backend/, '')
       }
     }
   }

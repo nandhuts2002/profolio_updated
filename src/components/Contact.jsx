@@ -28,7 +28,7 @@ export default function Contact() {
     setStatus('SUBMITTING');
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('/_/backend/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)

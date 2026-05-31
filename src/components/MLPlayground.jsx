@@ -155,7 +155,7 @@ export default function MLPlayground() {
   // Query Backend for Posture Analysis
   const analyzePostureOnBackend = async (angleVal) => {
     try {
-      const response = await fetch('/api/analyze-posture', {
+      const response = await fetch('/_/backend/analyze-posture', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ exercise: workout, angle: parseFloat(angleVal) })
@@ -274,7 +274,7 @@ export default function MLPlayground() {
     const angle = 82;
 
     try {
-      const response = await fetch('/api/detect-fall', {
+      const response = await fetch('/_/backend/detect-fall', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ acceleration: accel, angle: angle })
